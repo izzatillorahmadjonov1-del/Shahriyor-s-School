@@ -2,8 +2,12 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shahriyor's School | Ingliz tili va IT o'quv markazi</title>
 <link rel="stylesheet" href="style.css">
+
+<link rel="icon" type="image/png" href="favicon.png">
+
 </head>
 
 <body>
@@ -31,6 +35,8 @@
 <button onclick="goSection('results')">Erishilgan natijalar</button>
 <button onclick="goSection('facts')">Tech Facts</button>
 <button onclick="goSection('quiz')">Quiz</button>
+<button onclick="goSection('certificate')">🎓 Certificate</button>
+<button onclick="goSection('games')">🎮 Games</button>
 <button onclick="goSection('videos')">Videos</button>
 <button onclick="goSection('contact')">Aloqa</button>
 </nav>
@@ -69,8 +75,9 @@
   <div class="teacher-box scroll-anim">
     <img src="images!!/Shahriyor Ruzimatov.jpg" alt="">
     <h3>Shahriyor Ruzimatov</h3>
+    <h3>CEO: Founder of this studying center</h3>
     <p>18 yillik tajribaga ega malakali ustoz. Shahriyor's School asoschisi</p>
-    <p>Pre-Intermediate, Intermediate, Upper-Intermediate, IELTS, TOEFL</p>
+    <p>Pre-Intermediate, Intermediate, Upper-Intermediate, IELTS, TOEFL, Multilevel</p>
   </div>
 
   <div class="teacher-box">
@@ -134,14 +141,15 @@
   <p>Izatilla Raxmadjanov tomonidan olib boriladi</p>
   <p>Frontend, Backend, Python, CSS, JS, HTML</p>
   <p>Kurs narxi: 500 ming so'm</p>
-  <button class="yellow" onclick="openModal('IT kursi', 'Izatilla Raxmadjanov tomonidan olib boriladi', '500 ming som')">Kursga yozilish</button>
+  <button class="yellow" onclick="openModal('IT kursi', 'Izatilla Raxmadjanov boshchiligida olib boriladi', '500 ming som')">Kursga yozilish</button>
 </div>
 </section>
 
 <!-- SCHEDULE -->
 <section id="schedule">
 <h2>Dars jadvali</h2>
-<p>Dushanba - Shanba</p>
+<p>Dushanba-Chorshanba-Juma</p>
+<P>Seshanba-Payshanba-Shanba</P>
 <p>15:00-16:30 | 16:30-18:00 | 18:00-19:30</p>
 </section>
 
@@ -183,6 +191,137 @@
   </div>
 </section>
 
+<!-- CERTIFICATE CENTER -->
+
+<section id="certificate">
+
+<h2>🎓 Certificate Center</h2>
+
+<div class="certificate-home">
+
+<button
+class="certificate-level"
+onclick="openBeginnerTest()">
+
+📘 Beginner (A1)
+
+</button>
+
+<button
+class="certificate-level"
+onclick="openElementaryTest()">
+
+📗 Elementary (A2)
+
+</button>
+
+<button
+class="certificate-level"
+onclick="openPreIntermediateTest()">
+
+📙 Pre-Intermediate (B1)
+
+</button>
+
+<button
+class="certificate-level"
+onclick="openIntermediateTest()">
+
+📕 Intermediate (B2)
+
+</button>
+
+<button
+class="certificate-level"
+onclick="openUpperIntermediateTest()">
+
+📔 Upper-Intermediate (C1)
+
+</button>
+
+<button
+class="certificate-level"
+onclick="openAdvancedTest()">
+
+📓 Advanced (C2)
+
+</button>
+
+<div
+id="beginner-info"
+class="hidden">
+
+<button
+class="back-btn"
+onclick="closeBeginnerTest()">
+
+⬅ Ortga
+
+</button>
+
+<h3>
+📘 Beginner (A1) Test
+</h3>
+
+<p>
+Question Database:
+200 Questions
+</p>
+
+<p>
+Reading:
+20 Questions
+</p>
+
+<p>
+Vocabulary:
+20 Questions
+</p>
+
+<p>
+Grammar:
+10 Questions
+</p>
+
+<p>
+Total:
+50 Questions
+</p>
+
+<button
+class="yellow"
+onclick="startBeginnerTest()">
+
+Start Test
+
+</button>
+
+<div id="test-area" class="hidden">
+
+<h3 id="test-question"></h3>
+
+<div id="test-options"></div>
+
+<input
+id="typing-answer"
+class="hidden"
+placeholder="Javobni yozing">
+
+<button
+id="submit-answer"
+class="yellow hidden">
+
+Submit
+</button>
+
+<p id="test-result"></p>
+
+</div>
+
+</div>
+
+</section>
+
 <!-- VIDEOS -->
 <section id="videos" class="active">
   <h2>🎥 Videos Gallery</h2>
@@ -199,6 +338,158 @@
   </div>
 
   </div>
+</section>
+
+<section id="games">
+
+<h2>🎮 Games Center</h2>
+
+<div id="game-home">
+
+<div class="course-select">
+
+<button class="course-main"
+onclick="showGame('wordgame')">
+
+🧩 Word Guess
+</button>
+
+<button class="course-main"
+onclick="showGame('typing')">
+
+⌨️ Typing Speed
+</button>
+
+<button class="course-main"
+onclick="showGame('memory')">
+
+🃏 Memory Card
+</button>
+
+<button class="course-main"
+onclick="showGame('battle')">
+
+⚔️ Quiz Battle
+</button>
+
+</div>
+
+</div>
+
+
+<div id="wordgame" class="hidden">
+
+<button class="back-btn"
+onclick="backGames()">
+⬅ Ortga
+</button>
+
+<h3>🧩 Word Guess</h3>
+
+<p id="wordHint">
+Harflarni toping
+</p>
+
+<h2 id="hiddenWord">
+_ _ _ _ _
+</h2>
+
+<input
+id="answer"
+placeholder="So'zni yozing">
+
+<button
+class="yellow"
+onclick="checkWord()">
+
+Tekshirish
+</button>
+
+<p id="score">
+Ball: 0
+</p>
+
+<p id="resultWord"></p>
+
+</div>
+
+
+<div id="typing" class="hidden">
+
+<button class="back-btn"
+onclick="backGames()">
+
+⬅ Ortga
+</button>
+
+<h3>⌨️ Typing Speed</h3>
+
+<p id="typingTimer">
+10
+</p>
+
+<h2 id="typingWord"></h2>
+
+<input
+id="typingInput"
+placeholder="So'zni tez yozing">
+
+<button
+class="yellow"
+onclick="checkTyping()">
+
+Tekshirish
+</button>
+
+<p id="typingResult"></p>
+
+</div>
+
+<div id="memory" class="hidden">
+
+<button class="back-btn"
+onclick="backGames()">
+
+⬅ Ortga
+</button>
+
+<h3>🃏 Memory Card</h3>
+
+<div id="memoryBoard"
+class="memory-board">
+
+</div>
+
+<p id="memoryResult"></p>
+
+</div>
+
+<div id="battle" class="hidden">
+
+<button class="back-btn"
+onclick="backGames()">
+
+⬅ Ortga
+</button>
+
+<h3>⚔️ Quiz Battle</h3>
+
+<p id="battleQuestion">
+Savol yuklanmoqda...
+</p>
+
+<div id="battleAnswers">
+
+</div>
+
+<p id="battleScore">
+Ball: 0
+</p>
+
+<p id="battleResult"></p>
+
+</div>
+
 </section>
 
 <!-- CONTACT -->
@@ -224,12 +515,8 @@
 
 <select id="day">
 <option value="">Kun tanlang</option>
-<option>Dushanba</option>
-<option>Seshanba</option>
-<option>Chorshanba</option>
-<option>Payshanba</option>
-<option>Juma</option>
-<option>Shanba</option>
+<option>Dushanba-Chorshanba-Juma</option>
+<option>Seshanba-Payshanba-Shanba</option>
 </select>
 
 <select id="time">
